@@ -1,0 +1,152 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "title": "Elektroauto-Ladestation",
+                "description": "Verbinde eine Ladestation über ihre Home-Assistant-API.",
+                "data": {
+                    "host": "Server-URL",
+                    "station_id": "Stations-ID",
+                    "token": "API-Token"
+                },
+                "data_description": {
+                    "host": "Basis-URL des Servers, zum Beispiel {example_url}",
+                    "station_id": "Wie im API-Pfad …/stations/STATION_ID/status angegeben",
+                    "token": "Mit oder ohne das Präfix „Bearer “. Zum Starten und Stoppen sowie zum Begrenzen des Ladestroms ist ein Token mit Lese- und Steuerungsrechten erforderlich."
+                }
+            },
+            "reauth_confirm": {
+                "title": "Token abgelehnt",
+                "description": "Der Server hat das Token für Station {station} abgelehnt. Gib ein neues Token ein.",
+                "data": {
+                    "token": "API-Token"
+                }
+            }
+        },
+        "error": {
+            "cannot_connect": "Der Server ist nicht erreichbar oder hat einen Fehler zurückgegeben.",
+            "invalid_auth": "Das Token wurde abgelehnt."
+        },
+        "abort": {
+            "already_configured": "Diese Station ist bereits eingerichtet.",
+            "reauth_successful": "Token aktualisiert."
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "title": "Statusabfrage",
+                "data": {
+                    "scan_interval": "Aktualisierungsintervall"
+                },
+                "data_description": {
+                    "scan_interval": "Abstand zwischen den Statusabfragen in Sekunden. Eine Abfrage aktualisiert alle Entitäten."
+                }
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "charging": {
+                "name": "Anschluss {port} lädt"
+            },
+            "online": {
+                "name": "Online"
+            },
+            "plugged_in": {
+                "name": "Anschluss {port} verbunden"
+            },
+            "problem": {
+                "name": "Anschluss {port} Störung"
+            }
+        },
+        "button": {
+            "start": {
+                "name": "Anschluss {port} Laden starten"
+            },
+            "stop": {
+                "name": "Anschluss {port} Laden stoppen"
+            }
+        },
+        "number": {
+            "current_limit": {
+                "name": "Anschluss {port} Strombegrenzung"
+            }
+        },
+        "sensor": {
+            "current": {
+                "name": "Anschluss {port} Stromstärke"
+            },
+            "current_l1": {
+                "name": "Anschluss {port} Stromstärke L1"
+            },
+            "current_l2": {
+                "name": "Anschluss {port} Stromstärke L2"
+            },
+            "current_l3": {
+                "name": "Anschluss {port} Stromstärke L3"
+            },
+            "current_limit": {
+                "name": "Anschluss {port} aktive Strombegrenzung"
+            },
+            "current_max": {
+                "name": "Anschluss {port} maximaler Strom"
+            },
+            "current_offered": {
+                "name": "Anschluss {port} angebotener Ladestrom"
+            },
+            "energy_total": {
+                "name": "Anschluss {port} Energiezähler"
+            },
+            "power": {
+                "name": "Anschluss {port} Leistung"
+            },
+            "scenario": {
+                "name": "Anschluss {port} Szenario"
+            },
+            "session_energy": {
+                "name": "Anschluss {port} Energie des Ladevorgangs"
+            },
+            "soc": {
+                "name": "Anschluss {port} Fahrzeugakku"
+            },
+            "status": {
+                "name": "Anschluss {port} Status"
+            },
+            "temperature": {
+                "name": "Anschluss {port} Temperatur"
+            },
+            "total_power": {
+                "name": "Gesamtleistung"
+            },
+            "voltage": {
+                "name": "Anschluss {port} Spannung"
+            },
+            "voltage_l1": {
+                "name": "Anschluss {port} Spannung L1"
+            },
+            "voltage_l2": {
+                "name": "Anschluss {port} Spannung L2"
+            },
+            "voltage_l3": {
+                "name": "Anschluss {port} Spannung L3"
+            }
+        },
+        "switch": {
+            "charging": {
+                "name": "Anschluss {port} lädt"
+            }
+        }
+    },
+    "exceptions": {
+        "start_failed": {
+            "message": "Anschluss {port}: Laden konnte nicht gestartet werden. Fehler: {error}"
+        },
+        "stop_failed": {
+            "message": "Anschluss {port}: Laden konnte nicht gestoppt werden. Fehler: {error}"
+        },
+        "set_current_failed": {
+            "message": "Anschluss {port}: Strombegrenzung konnte nicht eingestellt werden. Fehler: {error}"
+        }
+    }
+}
